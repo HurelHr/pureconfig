@@ -1,7 +1,7 @@
 # pureconfig
 
 > Document Specification
-> * System Version: 0.1.0
+> * System Version: 0.1.1
 > * Document Version: v1.0.0
 > * Last Modified: 2026-07-09
 

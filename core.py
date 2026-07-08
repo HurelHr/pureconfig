@@ -14,6 +14,16 @@ T = TypeVar('T')
 
 @dataclass_transform()
 def configurate(providerFunc: 'Callable[[str], Any]') -> 'Callable[[Type[T]], Type[T]]':
+    """
+    fill values to decorated class
+
+    Args:
+        prividerFunc (Callable[[str], Any]): the function that recieves 1 str returns 1 object. this recieves 'field name' of class, returns proper value for that field.
+
+    Returns:
+        class: same class that decorated but values are filled.
+    """
+
     def constructor(cls: 'Type[T]') -> 'Type[T]':
         annotations = getattr(cls, '__annotations__', {})
 
@@ -33,7 +43,18 @@ class PlatformError(Exception):
     pass
 
 def get_app_home(moduleName: 'Optional[str]' = None) -> 'Path':
+    """
+    returns app data path depends on your OS platform.
+
+    Args:
+        moduleName (str|None): the name of your module. if None, returns native home path, if name given, extend given name to home path
+
+    Returns:
+        Path: home path or home path/moduleName
+    """
+    # check flag for mobile platform
     mobile: 'bool' = False
+    # distinguish OS platform
     match sys.platform:
         # windows platform
         case 'win32':
@@ -58,8 +79,10 @@ def get_app_home(moduleName: 'Optional[str]' = None) -> 'Path':
             appDataPath = Path(os.environ.get('XDG_CONFIG_HOME', Path.home() / '.config'))
         # other platform
         case _:
-            raise PlatformError('not supported platform for stellive.')
-    
+            raise PlatformError('not supported platform for pureconfig.')
+
+    # when module name given
     if moduleName:
         return appDataPath if mobile else (appDataPath / moduleName)
+    # when module name is None
     return appDataPath
