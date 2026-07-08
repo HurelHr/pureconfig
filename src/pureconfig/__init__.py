@@ -1,4 +1,4 @@
-from pureconfig.core import (
+from pureconfig.src.pureconfig.core import (
     configurate,
     get_app_home
 )
